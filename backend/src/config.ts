@@ -9,5 +9,6 @@ export const config = {
   ollamaBaseUrl: (process.env.OLLAMA_BASE_URL ?? 'http://127.0.0.1:11434').replace(/\/+$/, ''),
   defaultModel: process.env.DEFAULT_MODEL ?? 'gemma4',
   dbPath: process.env.DB_PATH ?? path.resolve(__dirname, '../data/chat.db'),
-  frontendDistDir: path.resolve(__dirname, '../../frontend/dist'),
+  frontendDistDir:
+    process.env.FRONTEND_DIST_DIR ?? path.resolve(__dirname, '../../frontend/dist'),
 };
