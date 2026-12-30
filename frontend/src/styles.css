@@ -1,0 +1,211 @@
+@font-face {
+  font-family: 'DungGeunMo';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff')
+    format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.5);
+}
+
+/* Retro Alien CRT Scrollbars & Selection */
+[data-color-scheme='retro'] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+[data-color-scheme='retro'] ::-webkit-scrollbar-track {
+  background: #000000;
+  border-left: 1px solid rgba(51, 255, 51, 0.25);
+}
+
+[data-color-scheme='retro'] ::-webkit-scrollbar-thumb {
+  background: rgba(51, 255, 51, 0.45);
+  border-radius: 0;
+  border: 1px solid #33ff33;
+}
+
+[data-color-scheme='retro'] ::-webkit-scrollbar-thumb:hover {
+  background: #33ff33;
+}
+
+[data-color-scheme='retro'] ::selection {
+  background: #33ff33;
+  color: #000000;
+  text-shadow: none;
+}
+
+/* Alien (1979) MU/TH/UR 6000 CRT Scanlines & Vignette Overlay */
+.crt-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.22) 3px,
+      rgba(0, 0, 0, 0.22) 4px
+    ),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 14, 0, 0.52) 100%);
+}
+
+/* Syntax highlighting colors (clean tri-mode support via data-color-scheme) */
+.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+[data-color-scheme='retro'] .hljs {
+  font-family: 'NeoDunggeunmo Code', 'DungGeunMo', 'VT323', 'Courier New', monospace;
+  font-size: 0.92rem;
+  color: #33ff33;
+}
+
+[data-color-scheme='light'] .hljs-keyword,
+[data-color-scheme='light'] .hljs-selector-tag,
+[data-color-scheme='light'] .hljs-built_in {
+  color: #1967d2;
+}
+
+[data-color-scheme='light'] .hljs-string,
+[data-color-scheme='light'] .hljs-attr,
+[data-color-scheme='light'] .hljs-template-variable {
+  color: #137333;
+}
+
+[data-color-scheme='light'] .hljs-number,
+[data-color-scheme='light'] .hljs-literal {
+  color: #c5221f;
+}
+
+[data-color-scheme='light'] .hljs-title,
+[data-color-scheme='light'] .hljs-section {
+  color: #8430ce;
+}
+
+[data-color-scheme='light'] .hljs-comment,
+[data-color-scheme='light'] .hljs-quote {
+  color: #70757a;
+  font-style: italic;
+}
+
+[data-color-scheme='dark'] .hljs-keyword,
+[data-color-scheme='dark'] .hljs-selector-tag,
+[data-color-scheme='dark'] .hljs-built_in {
+  color: #8ab4f8;
+}
+
+[data-color-scheme='dark'] .hljs-string,
+[data-color-scheme='dark'] .hljs-attr,
+[data-color-scheme='dark'] .hljs-template-variable {
+  color: #81c995;
+}
+
+[data-color-scheme='dark'] .hljs-number,
+[data-color-scheme='dark'] .hljs-literal {
+  color: #f28b82;
+}
+
+[data-color-scheme='dark'] .hljs-title,
+[data-color-scheme='dark'] .hljs-section {
+  color: #c58af9;
+}
+
+[data-color-scheme='dark'] .hljs-comment,
+[data-color-scheme='dark'] .hljs-quote {
+  color: #9aa0a6;
+  font-style: italic;
+}
+
+/* Monochrome green phosphor syntax shades for Retro CRT mode */
+[data-color-scheme='retro'] .hljs-keyword,
+[data-color-scheme='retro'] .hljs-selector-tag,
+[data-color-scheme='retro'] .hljs-built_in,
+[data-color-scheme='retro'] .hljs-title,
+[data-color-scheme='retro'] .hljs-section {
+  color: #9eff9e;
+  text-shadow: 0 0 8px rgba(125, 255, 125, 0.55);
+}
+
+[data-color-scheme='retro'] .hljs-string,
+[data-color-scheme='retro'] .hljs-attr,
+[data-color-scheme='retro'] .hljs-template-variable {
+  color: #5cff7a;
+}
+
+[data-color-scheme='retro'] .hljs-number,
+[data-color-scheme='retro'] .hljs-literal {
+  color: #ccff66;
+}
+
+[data-color-scheme='retro'] .hljs-comment,
+[data-color-scheme='retro'] .hljs-quote {
+  color: #1a991a;
+  font-style: italic;
+}
+
+@keyframes blinkCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.streaming-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background-color: currentColor;
+  animation: blinkCursor 0.9s infinite;
+}
+
+[data-color-scheme='retro'] .streaming-cursor {
+  width: 10px;
+  height: 18px;
+  border-radius: 0;
+  background-color: #33ff33;
+  box-shadow: 0 0 8px rgba(51, 255, 51, 0.85);
+  animation: blinkCursor 0.7s steps(1, end) infinite;
+}
